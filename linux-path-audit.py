@@ -17,7 +17,10 @@ seen = {}
 for n, item in enumerate((sys.argv[1] if len(sys.argv)>1 else os.environ.get('PATH','')).split(':'),1):
     if not item:
         print(n,'empty entry means current directory')
-    key = item.rstrip('/') or ('/' if item else '.')
+    # Do not collapse .. because a preceding component could be a symlink.
+    parts = [part for part in item.split('/') if part not in ('', '.')]
+    prefix = '/' if item.startswith('/') else ''
+    key = prefix + '/'.join(parts) or '.'
     if key in seen:
         print(n,'duplicates',seen[key],key)
     seen.setdefault(key,n)

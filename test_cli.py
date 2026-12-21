@@ -27,6 +27,10 @@ class Cases(unittest.TestCase):
                 self.assertIn("Example:", result.stdout)
                 self.assertEqual(result.stderr, "")
 
+    def test_input_boundaries(self):
+        self.check(['/bin:/./bin:/bin//.'], '', '2 duplicates 1 /bin\n3 duplicates 1 /bin')
+        self.check(['/a:/link/../a'], '', '')
+
     def test_examples(self):
         self.check(['/a:/a/'], '', '2 duplicates 1 /a')
         self.check(['/a:/b'], '', '')
