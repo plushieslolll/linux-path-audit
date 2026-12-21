@@ -17,6 +17,20 @@ python3 linux-path-audit.py /usr/bin:/bin::/usr/bin
 4 duplicates 1 /usr/bin
 ```
 
+## JSON Lines
+
+Write PATH diagnostics as newline-delimited JSON for use in scripts. The default text output stays unchanged.
+
+```sh
+python3 linux-path-audit.py --jsonl /usr/bin:/bin::/usr/bin
+```
+
+First output record
+
+```json
+{"index": 3, "issue": "empty"}
+```
+
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
